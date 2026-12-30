@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reem Hassoun portfolio</title>
+<meta name="claude:search" content="A dark, race-telemetry-styled engineering portfolio website. It opens on night race footage with live data traces, then shows project cards, an about section, skills and education. Project pages have playable telemetry for a GT3 traction control simulation and a motor speed control chart, with links to GitHub and LinkedIn.">
+<meta name="description" content="Electrical engineering student at UM-Dearborn working on control systems and motorsports projects.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Reem Hassoun | Control systems and motorsports">
+<meta property="og:description" content="GT3 traction control in Simulink, and a DC motor speed controller taken from simulation to hardware.">
+<meta property="og:image" content="https://reemhass16.github.io/images/wet_exit_still.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a href="#home" id="name" hidden><b>Reem Hassoun</b></a>
+  <div><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</div></header>
+
+<main id="v-home">
+  <section class="hero" id="home">
+    <video id="track" src="images/race.mp4" poster="images/race_still.jpg" muted loop playsinline aria-label="Race cars at night: a GT3 car leads a prototype through a corner"></video>
+    <div class="wrap say">
+      <h1>Reem Hassoun</h1>
+      <p>Electrical engineering student focused on control systems and motorsports.</p>
+      <div class="btns"><a class="btn main" href="#projects">See projects</a><a class="btn" href="Reem_Hassoun_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="https://github.com/reemhass16">GitHub</a><a class="btn" href="https://www.linkedin.com/in/reem-hassoun">LinkedIn</a></div>
+    </div>
+    <a class="hud" href="#traction-control"><div class="wrap">
+      <div><strong>My GT3 traction control simulation</strong><br><i>Without control</i>, <em>with control</em> <u>See the project</u></div>
+      <div><span>Speed, km/h <b><i id="h0r"></i> <em id="h0b"></em></b></span><canvas id="h0"></canvas></div>
+      <div><span>Wheel slip, % <b><i id="h1r"></i> <em id="h1b"></em></b></span><canvas id="h1"></canvas></div>
+      <div><span>Throttle, % <b><i id="h2r"></i> <em id="h2b"></em></b></span><canvas id="h2"></canvas></div>
+    </div></a>
+  </section>
+
+  <section class="sec" id="projects"><div class="wrap">
+    <h2>Selected projects</h2>
+    <div class="cards">
+      <a class="card" href="#traction-control">
+        <div class="shot"><video id="run" src="images/wet_exit.mp4" poster="images/wet_exit_still.jpg" muted loop playsinline style="object-position:50% 0"></video></div>
+        <h3>GT3 traction control</h3>
+        <p>A slip controller for a simulated GT3 car. Cut peak wheel slip from 81% to <strong>18%</strong> leaving a wet corner.</p>
+      </a>
+      <a class="card" href="#motor">
+        <div class="shot"><img src="images/setup_closeup.jpg" alt="Arduino, motor driver and DC motor with a 3D-printed encoder disk" style="object-position:50% 72%"></div>
+        <h3>DC motor speed control</h3>
+        <p>Designed in Simulink, then run on real hardware. Reached target speed in <strong>0.23 s</strong>, against 0.22 s in simulation.</p>
+      </a>
+    </div>
+    <div class="three">
+      <div><h3>Race strategy simulator</h3><p>Lap-by-lap C++ simulation of tire wear, fuel load and pit stops that finds the fastest strategy.</p></div>
+      <div><h3>Driver fatigue monitor</h3><p>HCS12 assembly program that compares lap time, steering corrections, reaction time and stint length with a stored driver baseline.</p></div>
+      <div><h3>9 V linear voltage regulator</h3><p>Series-pass regulator with an op-amp error amplifier and current limiting. Met its specification in PSpice with ±0.4% regulation.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec panel" id="about"><div class="wrap about">
+    <img src="images/reem.jpg" width="1206" height="1592" loading="lazy" alt="Reem Hassoun above the track at the Detroit Grand Prix">
+    <div>
+      <h2>About me</h2>
+      <p>I got into motorsports almost by accident. I kept hearing about Formula 1, so one day I decided to check it out, and I was hooked. What fascinated me most was how much every result depends on the teamwork between drivers, mechanics, and engineers.</p>
+      <p>Before long, I started following WEC, IMSA, WRC, and MotoGP. This photo is from the first race I attended in person, IMSA at the Detroit Grand Prix. Over time, my curiosity about the engineering behind racing began to influence my own projects, from building a race strategy simulator to designing a traction control system.</p>
+      <p>Away from the track, you can find me exploring mountain trails or learning new languages.</p>
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap half">
+    <div><h2>Skills</h2><dl>
+      <dt>Programming</dt><dd>C++, Python, HCS12 assembly</dd>
+      <dt>Software</dt><dd>MATLAB, Simulink, Control System Toolbox, PSpice, Fusion 360, CodeWarrior, Arduino IDE, GitHub</dd>
+      <dt>Lab</dt><dd>Oscilloscope, function generator, DC power supply, multimeter, 3D printer</dd>
+      <dt>Languages</dt><dd>English and Arabic (fluent), Brazilian Portuguese (elementary)</dd></dl></div>
+    <div><h2>Education</h2><dl>
+      <dt>University of Michigan–Dearborn</dt><dd>MSE, Electrical Engineering (4+1 program), expected December 2028</dd><dd>BSE, Electrical Engineering, expected December 2027. GPA 3.85</dd>
+      <dt>Henry Ford College</dt><dd>Associate of Science, Pre-Engineering, December 2025. Dean's List</dd></dl></div>
+  </div></section>
+</main>
+
+<main id="v-traction-control" hidden>
+  <section class="sec page"><div class="wrap">
+    <h2>GT3 traction control simulation</h2>
+    <p class="lead">Too much wheel slip on a corner exit costs speed and cornering grip. This controller adjusts the throttle to hold the rear tires near their best grip, on wet and dry roads.</p>
+    <p class="mute">Built with MATLAB, Simulink and Control System Toolbox. All results are from simulation.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Choose a test"></div>
+    <div class="tele"><div id="chs"></div>
+      <div class="play"><button class="btn main" id="play">Play</button><input type="range" id="scrub" min="0" max="250" value="0" aria-label="Time in the run"><output id="clock">0.00 s</output></div></div>
+    <p class="mute">Press Play, or move across a chart. Throttle is what the controller asks for, before engine lag. Sideways grip is the cornering ability the rear tires have left.</p>
+    <div class="res" id="res"></div>
+    <p class="mute" id="note"></p>
+  </div></section>
+  <section class="sec panel"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="scroll"><svg viewBox="0 0 1200 400" role="img" aria-label="Control loop: slip target and measured slip feed a PID controller, then engine lag, the car and its sensors. A Kalman filter and grip estimate close the loop." font-family="IBM Plex Sans,Arial" font-size="18" text-anchor="middle" id="dia"></svg></div>
+    <ul>
+      <li>The car model has Magic Formula tires, load transfer, downforce, a 50 ms engine lag and noisy sensors.</li>
+      <li>Engine lag made one case of the first PI controller unstable. Redesigning it as a PID raised the worst-case phase margin from −11° to 33°.</li>
+      <li>A Kalman filter estimates car speed, with a typical error of 0.07 km/h against 0.37 km/h from the front wheels alone.</li>
+      <li>Grip is estimated from driveshaft torque, so the controller can tell a wet road from a dry one.</li>
+    </ul>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <h2>Tested on 480 different cars</h2>
+    <p>Each run randomly changed tire grip, mass, engine lag, cornering and sensor noise. A run passed only if it met every goal I set for time, slip and cornering grip.</p>
+    <div class="pass" id="pass"></div>
+    <p class="mute">Most of the misses came from picking the wrong setting for the road. The rest came from slow engines in heavy wet cornering.</p>
+    <p>The car is modeled on the Corvette Z06 GT3.R, using published data where it exists and estimates elsewhere. Next, the controller will run on an STM32 board.</p>
+    <div class="btns"><a class="btn main" href="https://github.com/reemhass16/gt3-traction-control">Model and code on GitHub</a><a class="btn" href="#motor">Next project: motor control</a></div>
+  </div></section>
+</main>
+
+<main id="v-motor" hidden>
+  <section class="sec page"><div class="wrap">
+    <h2>DC motor speed control, from simulation to hardware</h2>
+    <p class="lead">A PI speed controller designed from a model of the real motor, then run on an Arduino. The measured response closely follows the simulation.</p>
+    <p class="mute">Built with Simulink, Arduino (C++), Fusion 360 and 3D printing.</p>
+    <div class="mot">
+      <figure><img src="images/setup_closeup.jpg" alt="Arduino Mega wired to a motor driver and a DC motor with a white 3D-printed encoder disk and holder"></figure>
+      <div class="tele" style="margin:0"><h3>Speed, rad/s</h3><canvas id="m0" role="img" aria-label="Measured and simulated motor speed for a step to 600 rad/s"></canvas><h3 style="margin-top:18px">Controller output, PWM</h3><canvas id="m1" role="img" aria-label="Measured and simulated controller output"></canvas><p style="margin-top:8px"><span class="b">Hardware</span> and <span style="color:var(--flag)">simulation</span>, seconds after the speed command</p></div>
+    </div>
+    <div class="res">
+      <div><b>0.23 s</b>to reach 90% of target, 0.22 s in simulation</div>
+      <div><b>±2.4%</b>speed variation while holding 600 rad/s</div>
+      <div><b>7.9 Ω</b>measured resistance, 1 Ω in the textbook model</div>
+    </div>
+  </div></section>
+  <section class="sec panel"><div class="wrap">
+    <h2>What it took on real hardware</h2>
+    <ul>
+      <li>I designed and 3D-printed the encoder disk and the holder that keeps it lined up with the sensor.</li>
+      <li>Logging the sensor's voltage traced false speed readings to poor alignment and a weak pull-up resistor.</li>
+      <li>The textbook motor equations didn't fit, so I identified the model from measured step-response data.</li>
+      <li>Anti-windup and compensation for the motor's deadband keep the controller working at its limits.</li>
+    </ul>
+    <div class="btns"><a class="btn main" href="https://github.com/reemhass16/dc-motor-speed-control">Models, code and data on GitHub</a><a class="btn" href="#traction-control">Next project: traction control</a></div>
+  </div></section>
+</main>
+
+<footer class="sec" id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p class="lead">I'm looking for internships and co-ops in control systems and motorsports. LinkedIn is the best way to reach me.</p>
+  <div class="btns"><a class="btn main" href="https://www.linkedin.com/in/reem-hassoun">LinkedIn</a><a class="btn" href="Reem_Hassoun_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="https://github.com/reemhass16">GitHub</a></div>
+  <p class="mute" style="margin-top:48px;font-size:15px">Opening footage: <a href="https://www.pexels.com/video/gt-and-lmp2-race-13866414/">Jaxon Matthew Willis, Pexels</a></p>
+</div></footer>
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
